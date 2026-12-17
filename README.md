@@ -14,5 +14,4 @@ Aplicação web em Streamlit para acompanhamento de vistorias de serviços execu
 3. Clique em **Create app**, selecione seu repositório, branch (`main`) e o arquivo principal `app.py`.
 4. Escolha o subdomínio desejado em `*.streamlit.app` e clique em **Deploy**.
 
-## Observação sobre salvamento em nuvem gratuita
-No plano gratuito do Streamlit Community Cloud, alterações feitas na interface ficam na memória da sessão/container e podem ser reiniciadas caso o app entre em modo de suspensão por inatividade. Use os botões **Baixar Backup CSV / JSON** na barra lateral para salvar seu progresso e **Importar backup** para retomar de qualquer dispositivo.
+> **Atenção:** No **Streamlit Community Cloud**, o campo **Main file path** deve apontar para `app.py` (e **não** para `asgi_app.py`). A mensagem *"não exporta uma variável de nível superior app, application ou handler"* ocorre quando uma plataforma ASGI/Serverless (como Vercel ou Uvicorn) tenta importar um script Streamlit esperando um objeto ASGI/WSGI (`app`, `application` ou `handler`).
